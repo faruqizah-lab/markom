@@ -1,4 +1,4 @@
-import { handler } from "../netlify/functions/api.mjs";
+import { handler } from "../server/functions/api.mjs";
 
 /**
  * Adapt the shared API handler to Vercel's Node.js request/response API.

@@ -4,7 +4,7 @@
 Implement the Social Media Dashboard V1 in the existing Dashboard menu (`dashboardView`). Use Art Design Pro as the chart/UI reference, not a new application framework. Preserve Beranda, Content Planner, existing Analytics, navigation, authentication, settings and API contracts. Read `DASHBOARD_IMPLEMENTATION.md` before making changes. Its data contract supersedes older raw-sheet mapping guidance.
 
 ## Project constraints
-- Existing stack: vanilla HTML/CSS/JavaScript, Vercel Functions (Node ESM), Google Sheets, googleapis, Apache ECharts browser distribution. The Vercel entry point is `api/index.mjs`; it adapts the shared handler currently kept under `netlify/functions/`. No Vue/Vite migration or new database.
+- Existing stack: vanilla HTML/CSS/JavaScript, Vercel Functions (Node ESM), Google Sheets, googleapis, Apache ECharts browser distribution. The Vercel entry point is `api/index.mjs`; shared server code lives under `server/functions/`. No Vue/Vite migration or new database.
 - Production source: `master` and `audience_snapshot` in `get_data_markom`; Apps Script owns ETL and writes. Backend is read-only for this spreadsheet. Raw platform sheets are not dashboard API sources.
 - Daily data collection starts around 01:00 WIB; Master ETL scheduled after collection (03:00–04:00 WIB). TikTok import is semi-automatic; capture audience only after fresh data arrives. Do not add hourly ETL or collection jobs.
 - Python historical backfill is a one-time local utility, not a production dependency, deployment, or repository component.

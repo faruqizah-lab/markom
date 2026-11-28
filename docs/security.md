@@ -62,7 +62,6 @@ google-credentials*.json
 **/*service-account*.json
 **/*credentials*.json
 Kode.js
-.netlify/
 .vercel/
 example/
 ```

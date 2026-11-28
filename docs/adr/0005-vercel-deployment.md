@@ -15,9 +15,7 @@ respons HTTP ke handler aplikasi yang sudah ada.
 - Vercel menjadi platform hosting frontend dan serverless API.
 - `public/` menjadi output statis dan `api/index.mjs` menjadi Function pada endpoint
   `/api`.
-- Adapter Vercel meneruskan request ke shared handler yang untuk sementara tetap
-  berada di `netlify/functions/`; nama direktori menunjukkan lokasi source lama, bukan
-  platform deployment.
+- Adapter Vercel meneruskan request ke shared handler di `server/functions/`.
 - Environment variables dan credentials server-side dikonfigurasi di project Vercel.
 - Kontrak `{ action, args }`, Bearer token, Google Sheets, serta aturan read-only
   analytics tetap tidak berubah.
@@ -25,9 +23,8 @@ respons HTTP ke handler aplikasi yang sudah ada.
 ## Konsekuensi
 
 - Konfigurasi dan alur development menggunakan Vercel CLI.
-- `netlify.toml` tidak lagi digunakan dan dihapus. Kode handler tetap di direktori
-  bernama `netlify/` untuk menghindari perpindahan logic yang tidak diperlukan dalam
-  tahap ini.
+- `netlify.toml` dihapus dan source handler dipindahkan ke direktori netral
+  `server/functions/`; perilaku dan kontrak API tidak berubah.
 - Endpoint browser adalah `/api`; tidak perlu alias Netlify.
 - Deployment production menunggu tes lokal dan preview deployment berhasil.
 
@@ -35,5 +32,5 @@ respons HTTP ke handler aplikasi yang sudah ada.
 
 - **Tetap menggunakan Netlify:** ditolak karena target deployment yang dipilih adalah
   Vercel.
-- **Memindahkan semua handler ke direktori baru:** ditunda agar migrasi platform tidak
-  sekaligus mengubah lokasi modul, imports tes, dan banyak dokumen.
+- **Mempertahankan nama direktori Netlify:** ditolak karena membingungkan target runtime;
+  handler dipindahkan tanpa mengubah logic.

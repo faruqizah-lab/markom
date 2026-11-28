@@ -12,8 +12,7 @@ git push → GitHub → Vercel
 - Vercel mendeteksi `api/index.mjs` sebagai Function dan menginstal dependency runtime
   (`googleapis`) dari `package.json`.
 - `api/index.mjs` mengadaptasi request/response Vercel ke handler bersama di
-  `netlify/functions/api.mjs`. Folder `netlify/` masih dipakai sebagai lokasi source,
-  bukan sebagai runtime deployment.
+  `server/functions/api.mjs`.
 - Browser memakai endpoint `POST /api`.
 
 ## 2. Environment variable produksi

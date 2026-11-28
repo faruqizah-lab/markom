@@ -34,7 +34,7 @@ public/ (HTML, CSS, browser JavaScript, vendored UI libraries)
         -> Social analytics reader (read-only)
 ```
 
-`public/` adalah output statis. Entrypoint Vercel berada di `api/index.mjs`, yang mengadaptasi request ke shared API handler di `netlify/functions/api.mjs`. Folder `netlify/functions/` saat ini hanya menjadi lokasi source, bukan runtime target. Shared credential handling is in `netlify/functions/lib/google-sheets-client.mjs`; OAuth scopes are selected by each caller. Normalisasi dan agregasi metrik sosial berada di `netlify/functions/lib/social-metrics.mjs`. Spreadsheet analytics berbeda dari spreadsheet planner dan harus tetap read-only. Apps Script dan workbook contoh adalah referensi lama, bukan runtime deployment.
+`public/` adalah output statis. Entrypoint Vercel berada di `api/index.mjs`, yang mengadaptasi request ke shared API handler di `server/functions/api.mjs`. Shared credential handling ada di `server/functions/lib/google-sheets-client.mjs`; OAuth scopes dipilih oleh tiap caller. Normalisasi dan agregasi metrik sosial berada di `server/functions/lib/social-metrics.mjs`. Spreadsheet analytics berbeda dari spreadsheet planner dan harus tetap read-only. Apps Script dan workbook contoh adalah referensi lama, bukan runtime deployment.
 
 ## File utama
 
@@ -50,9 +50,9 @@ public/ (HTML, CSS, browser JavaScript, vendored UI libraries)
 - `public/js/social-dashboard.js` — dashboard media sosial dan lifecycle grafik.
 - `public/css/social-dashboard.css` — style dashboard media sosial.
 - `api/index.mjs` — Vercel Function adapter pada endpoint `/api`.
-- `netlify/functions/api.mjs` — shared API handler, autentikasi, operasi spreadsheet planner, dan dispatch dashboard sosial.
-- `netlify/functions/lib/google-sheets-client.mjs` — pembuatan Sheets client dari server-side credentials dengan scopes dari caller.
-- `netlify/functions/lib/social-metrics.mjs` — normalisasi, agregasi, serta pembacaan analytics sosial read-only.
+- `server/functions/api.mjs` — shared API handler, autentikasi, operasi spreadsheet planner, dan dispatch dashboard sosial.
+- `server/functions/lib/google-sheets-client.mjs` — pembuatan Sheets client dari server-side credentials dengan scopes dari caller.
+- `server/functions/lib/social-metrics.mjs` — normalisasi, agregasi, serta pembacaan analytics sosial read-only.
 - `Kode.js` — referensi Apps Script lama (diabaikan Git).
 - `agents/rules/` — konteks proyek dan kontrak data/perilaku dashboard.
 - `references/modern-web-guidance/` — Git submodule yang dipin.

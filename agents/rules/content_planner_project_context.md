@@ -6,7 +6,7 @@
 
 This is a Content Planner dashboard for the Marketing division. It is **not** the user's CRM project.
 
-The application already exists and is operational. Refactor incrementally: preserve its behavior and vanilla frontend while improving separation of concerns and maintainability. **Selected deployment target: Vercel.** The Vercel function entry point is `api/index.mjs`; it adapts the shared Node ESM handler currently located under `netlify/functions/`. Apps Script remains relevant for upstream social-metrics ETL.
+The application already exists and is operational. Refactor incrementally: preserve its behavior and vanilla frontend while improving separation of concerns and maintainability. **Selected deployment target: Vercel.** The Vercel function entry point is `api/index.mjs`; shared Node ESM handlers and libraries live under `server/functions/`. Apps Script remains relevant for upstream social-metrics ETL.
 
 ## 2. Current architecture
 

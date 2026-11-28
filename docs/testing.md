@@ -49,7 +49,7 @@ data pengguna nyata.
 ## 4. Menambah tes
 
 1. Buat atau tambahkan di `tests/*.test.mjs`.
-2. Impor fungsi dari `netlify/functions/lib/`.
+2. Impor fungsi dari `server/functions/lib/`.
 3. Gunakan `node:test` dan `node:assert/strict`.
 4. Jangan memakai data nyata; gunakan ID dan angka fiktif.
 5. Untuk fungsi yang memakai `Date`, injeksikan nilai atau pilih tanggal tetap agar
@@ -61,7 +61,7 @@ Contoh kerangka:
 ```js
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildDashboardResponse } from "../netlify/functions/lib/social-metrics.mjs";
+import { buildDashboardResponse } from "../server/functions/lib/social-metrics.mjs";
 
 test("deskripsi perilaku yang dijaga", () => {
   const data = buildDashboardResponse([], [], {

@@ -4,7 +4,7 @@ import {
   buildDashboardResponse,
   normalizeAudienceRows,
   normalizeMasterRows,
-} from "../netlify/functions/lib/social-metrics.mjs";
+} from "../server/functions/lib/social-metrics.mjs";
 
 const makeContent = (id, platform, overrides = {}) => ({
   content_id: id,

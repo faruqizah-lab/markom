@@ -51,7 +51,7 @@ kutip di sekitar nilai.
 - Tidak ada build command frontend: folder `public/` disajikan apa adanya.
 - Vercel menganggap `api/index.mjs` sebagai Function pada endpoint `/api`.
 - `api/index.mjs` mengadaptasi request/response Vercel ke shared handler di
-  `netlify/functions/api.mjs`; folder lama tersebut hanya lokasi source handler.
+  `server/functions/api.mjs`.
 - Untuk mengganti endpoint tanpa mengubah kode, set `window.CP_API_URL` sebelum
   `app.js` dimuat.
 

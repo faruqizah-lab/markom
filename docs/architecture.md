@@ -26,7 +26,7 @@ flowchart LR
     subgraph Vercel["Vercel"]
         Static["Static hosting<br/>outputDirectory = public/"]
         Fn["api/index.mjs<br/>Vercel Function adapter"]
-        Handler["netlify/functions/api.mjs<br/>shared handler"]
+        Handler["server/functions/api.mjs<br/>shared handler"]
         Lib1["lib/google-sheets-client.mjs"]
         Lib2["lib/social-metrics.mjs"]
     end
@@ -66,7 +66,7 @@ flowchart LR
 | `public/js/app-*.js` | Render per fitur dan interaksi UI | Menduplikasi helper bersama |
 | `public/js/social-dashboard.js` | Seluruh UI dashboard sosial dan lifecycle ECharts | Menulis ke sheet analytics |
 | `api/index.mjs` | Adaptasi request/response Vercel | Logika bisnis dan autentikasi |
-| `netlify/functions/api.mjs` | Shared handler: autentikasi, validasi request, dispatch action, CRUD planner | Membaca sheet analytics langsung |
+| `server/functions/api.mjs` | Shared handler: autentikasi, validasi request, dispatch action, CRUD planner | Membaca sheet analytics langsung |
 | `lib/google-sheets-client.mjs` | Resolusi kredensial service account dan pembuatan Sheets client | Menentukan scope bisnis |
 | `lib/social-metrics.mjs` | Normalisasi, validasi, agregasi metrik, pembacaan read-only | Menulis atau membuat sheet |
 | `public/vendor/*` | Distribusi pihak ketiga yang di-pin | Diubah manual |

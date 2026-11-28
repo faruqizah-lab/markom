@@ -1,14 +1,12 @@
 # Backend
 
-Backend menggunakan Vercel Function `api/index.mjs` sebagai adapter HTTP. Logic API
-bersama dan dua library masih berada di `netlify/functions/` untuk mempertahankan
-perilaku yang ada; lokasi folder tersebut tidak berarti deployment menggunakan Netlify.
-Semuanya ESM (`"type": "module"`).
+Backend menggunakan Vercel Function `api/index.mjs` sebagai adapter HTTP. Shared API
+handler dan library berada di `server/functions/`. Semuanya ESM (`"type": "module"`).
 
 ```text
 api/
 └── index.mjs                     # adapter Vercel untuk request/response
-netlify/functions/
+server/functions/
 ├── api.mjs                      # handler HTTP, auth, dispatch, CRUD planner
 └── lib/
     ├── google-sheets-client.mjs # resolusi kredensial + Sheets client
@@ -184,8 +182,7 @@ Checklist:
 
 ## 5. Menambah modul library
 
-- Tempatkan di `netlify/functions/lib/` selama shared handler masih menggunakan lokasi
-  source tersebut; perubahan lokasi perlu memperbarui adapter, tes, dan dokumentasi.
+- Tempatkan modul baru di `server/functions/lib/`.
 - Ekspor fungsi murni bila memungkinkan.
 - Jangan membaca `process.env` di level modul jika nilainya bisa berubah saat tes;
   baca di dalam fungsi atau terima parameter.

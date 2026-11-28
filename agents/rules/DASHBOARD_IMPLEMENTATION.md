@@ -31,7 +31,7 @@ Verified in the supplied archive (recheck current branch):
 
 - `public/js/app.js`: `VIEWS.dashboard` = Beranda; `VIEWS.dashboardView` = Dashboard; `VIEWS.analytics` = existing planner Analytics. In `render()` near line 378 the target is `dashboardView:()=>''`. Replace only that empty route with Social Media Dashboard and mount after `#view.innerHTML` is assigned. Preserve all other mappings and current planner account scope behavior. Dashboard platform filter is independent of planner account selection; label its scope explicitly.
 - Existing `api(fn,...args)` posts `{action,args}` to `/api`, with Bearer token, returns `result.data`. Use this helper; do not bypass authentication.
-- Vercel entry point is `api/index.mjs`; it adapts the shared handler in `netlify/functions/api.mjs`. Add `getSocialDashboardData` in `dispatch` **after existing validToken check**. Do not alter `authenticate`, planner schema, `ensureSheets`, or `syncMetrics` behavior. Existing planner `GOOGLE_SHEET_ID` stays unchanged.
+- Vercel entry point is `api/index.mjs`; it adapts the shared handler in `server/functions/api.mjs`. Add `getSocialDashboardData` in `dispatch` **after existing validToken check**. Do not alter `authenticate`, planner schema, `ensureSheets`, or `syncMetrics` behavior. Existing planner `GOOGLE_SHEET_ID` stays unchanged.
 - Existing theme uses `applyPrefs()` and CSS variables; inspect light/dark/system behavior and left/right sidebar. Reuse host variables (`--ac`, `--bg`, `--card`, `--card2`, `--line`, `--ink`, `--ink2`, `--ink3`, `--r-lg`, `--sh`, `--fd`, `--fb`) where present.
 - Vercel serves `public/` as the static output; no frontend bundler is used. Load pinned licensed ECharts browser distribution locally under `public/vendor/` with license notice. Do not assume npm-installed files are publicly served.
 
@@ -47,8 +47,8 @@ public/css/social-dashboard.css           # scoped styles
 public/vendor/echarts.min.js               # pinned browser distribution
 public/vendor/echarts.LICENSE             # upstream notice
 api/index.mjs                              # Vercel HTTP adapter
-netlify/functions/api.mjs                 # shared authenticated handler/dispatch
-netlify/functions/lib/social-metrics.mjs  # parsing, filters, aggregation
+server/functions/api.mjs                  # shared authenticated handler/dispatch
+server/functions/lib/social-metrics.mjs   # parsing, filters, aggregation
 tests/social-metrics.test.mjs             # synthetic fixtures
 ```
 

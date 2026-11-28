@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { resolveServiceAccountCredentials } from "../netlify/functions/lib/google-sheets-client.mjs";
+import { resolveServiceAccountCredentials } from "../server/functions/lib/google-sheets-client.mjs";
 
 const KEY = "-----BEGIN PRIVATE KEY-----\nsecret\n-----END PRIVATE KEY-----\n";
 

@@ -61,8 +61,8 @@ public/  →  Vercel Function (api/index.mjs)  →  shared API handler  →  Goo
 | Perintah dan dependency | `package.json` |
 | Konfigurasi hosting | `vercel.json` |
 | Nama environment variable | `.env.example` |
-| Skema sheet planner | konstanta `SCHEMA` di `netlify/functions/api.mjs` |
-| Kontrak data analytics | `netlify/functions/lib/social-metrics.mjs` |
+| Skema sheet planner | konstanta `SCHEMA` di `server/functions/api.mjs` |
+| Kontrak data analytics | `server/functions/lib/social-metrics.mjs` |
 | Aturan produk dan prioritas | `agents/rules/DASHBOARD_IMPLEMENTATION.md` |
 | Konteks proyek | `agents/rules/content_planner_project_context.md` |
 
@@ -83,7 +83,7 @@ tersebut sebagai bug dokumentasi.
 │   └── vendor/                # ECharts & Lucide + lisensi
 ├── api/
 │   └── index.mjs              # Vercel HTTP adapter
-├── netlify/functions/
+├── server/functions/
 │   ├── api.mjs                # shared handler + auth + CRUD planner
 │   └── lib/                   # google-sheets-client, social-metrics
 ├── tests/                     # unit test Node test runner
