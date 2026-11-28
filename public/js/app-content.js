@@ -103,7 +103,7 @@ function dCal() {
       const k = ymd(d),
         l = by[k] || [],
         dw = d.getDay(),
-        max = 4;
+        max = 2;
       return `<div class="tile ${d.getMonth() !== mo ? "out" : ""} ${k === TODAY ? "today" : ""} ${dw === 0 || dw === 6 ? "we" : ""}" data-date="${k}" onclick="newContent({Date:'${k}'})">
       <div class="dh"><span class="dn">${d.getDate()}</span><span class="plus">${ic("plus", 15)}</span></div>
       ${l.slice(0, max).map(ev).join("")}${l.length > max ? `<button class="more-ev" onclick="event.stopPropagation();S.sel='${k}';setCMode('list')">+${l.length - max} lainnya</button>` : ""}</div>`;

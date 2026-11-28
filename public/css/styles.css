@@ -126,10 +126,9 @@ h1,h2,h3,.fd {
 .dow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:6px}
 .dow div{font-size:12.5px;font-weight:600;color:var(--ink3);padding:0 8px}
 .cal7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.tile{background:var(--card);border-radius:14px;min-height:148px;padding:8px;display:flex;flex-direction:column;gap:6px;border:1.5px solid transparent;cursor:pointer;min-width:0;transition:border-color .12s,background .12s}
+.tile{background:var(--card);border-radius:14px;height:184px;padding:8px;display:flex;flex-direction:column;gap:6px;border:1.5px solid transparent;cursor:pointer;min-width:0;overflow:hidden;transition:border-color .12s,background .12s}
 .tile:hover{border-color:var(--line)}
 .tile.out{background:transparent;border:1.5px dashed var(--line)}
-.tile.we:not(.out){background:color-mix(in srgb,var(--card) 70%,var(--bg))}
 .tile.today{border-color:var(--ac)}
 .tile.drop{border-color:var(--ac);background:var(--acsoft)}
 .tile .dh{display:flex;align-items:center;justify-content:space-between;padding:1px 2px 2px}
