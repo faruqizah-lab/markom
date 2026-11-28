@@ -938,11 +938,10 @@ html[data-side="right"] .app .rail {
 .lk-card{position:relative;width:min(380px,100%);padding:30px 26px 24px;border-radius:30px;text-align:center;color:#fff;
   background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);box-shadow:0 30px 60px rgba(5,20,60,.35);
   -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
-.lk-logo{width:70px;height:70px;margin:0 auto 14px;border-radius:22px;background:#fff;display:grid;place-items:center;box-shadow:0 10px 24px rgba(5,20,60,.25)}
+.lk-logo{width:70px;height:70px;margin:0 auto 14px;border-radius:22px;background:transparent;display:grid;place-items:center}
 .lk-logo svg{width:52px;height:52px}
 .mark .logo.img,.lk-logo.img{background:transparent!important;box-shadow:none!important;overflow:hidden}
 .mark .logo img,.lk-logo img{width:100%;height:100%;object-fit:contain;display:block;border-radius:inherit}
-.lk-logo.img{background:#fff!important}
 .lk-card h2{font-size:24px;font-weight:800;color:#fff}
 .lk-card p{font-size:14px;opacity:.88;margin:6px 0 20px}
 .lk-f{display:flex;align-items:center;gap:8px;height:54px;padding:0 8px 0 16px;border-radius:18px;background:#fff;color:#6b7a96}

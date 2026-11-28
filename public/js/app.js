@@ -1119,9 +1119,9 @@ const BNAV = [
   ["more", "Menu"],
 ];
 /* ===== LOGO =====
- Ganti gambar logo: isi LOGO_SRC di bawah ini, ATAU isi di Pengaturan > Profil > "Logo (URL gambar)".
- Boleh: link share Google Drive, URL https gambar, atau data:image/... (base64). Kosong = logo bawaan. */
-const LOGO_SRC = "";
+ Logo default berada di /assets/img/logo.png. Bisa dioverride lewat Pengaturan > Profil > "Logo (URL gambar)".
+ Boleh: link share Google Drive, URL https gambar, atau data:image/... (base64). */
+const LOGO_SRC = "/assets/img/logo.png";
 const LOGO_SVG = `<svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><circle cx="20" cy="22" r="14" fill="#2f7df6"/><ellipse cx="20" cy="26" rx="9" ry="9" fill="#fff"/><circle cx="15" cy="21" r="2.6" fill="#10244f"/><circle cx="25" cy="21" r="2.6" fill="#10244f"/><circle cx="14.2" cy="20" r=".9" fill="#fff"/><circle cx="24.2" cy="20" r=".9" fill="#fff"/><path d="M17 25l3 4 3-4z" fill="#ff9a1f"/><path d="M8 14q12-12 24 0" fill="none" stroke="#7a4a24" stroke-width="3" stroke-linecap="round"/></svg>`;
 function logoIds_(u) {
   u = String(u || "").trim();
@@ -1280,7 +1280,7 @@ function render() {
     st = S.data.settings || {};
   $("#appName").textContent = st.AppName || "Content Planner";
   $("#ownerLbl").textContent = "by " + (st.Owner || "Tim Kreatif");
-  const accHTML = avatar(a, "sm");
+  const accHTML = avatar({ AvatarUrl: LOGO_SRC }, "sm");
   $("#profileBtn").innerHTML = accHTML;
   $("#profileBtn").title = a
     ? `${a.Name} · ${a.Platform || "Akun sosial"}`
