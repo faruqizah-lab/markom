@@ -37,16 +37,18 @@
     <header class="head">
       <button class="ib nav-toggle-header" id="navToggleHeader" onclick="toggleNav()" aria-label="Toggle sidebar" title="Toggle sidebar" aria-expanded="true"></button>
       <div class="ttl"><h1 id="tTitle"></h1><div class="sub" id="tSub"></div></div>
-      <button class="ib mob" id="modeBtnM" onclick="toggleMode()" aria-label="Ganti mode"></button>
       <span class="hsp"></span>
       <div class="chips desk" id="hchips"></div>
-      <button class="ib" id="bellBtn" onclick="goOverdue()" aria-label="Konten terlambat" title="Konten terlambat"></button>
-      <button class="ib desk" id="modeBtn" onclick="toggleMode()" aria-label="Ganti mode terang/gelap"></button>
-      <button class="ib" id="refBtn" onclick="reload()" aria-label="Muat ulang data" title="Muat ulang"></button>
-      <button class="ib desk" id="expBtnD" onclick="openExport()" aria-label="Export ke Sheet" title="Export ke Sheet"></button>
-      <button class="ib" id="topSetBtn" onclick="go('settings')" aria-label="Pengaturan" title="Pengaturan"></button>
-      <button class="ib mob" id="expBtnM" onclick="openExport()" aria-label="Export ke Sheet"></button>
-      <button class="profile-nav" id="profileBtn" onclick="openAccMenu(this)" aria-label="Pilih akun sosial"></button>
+      <div class="head-actions">
+        <button class="ib mob" id="modeBtnM" onclick="toggleMode()" aria-label="Ganti mode"></button>
+        <button class="ib" id="bellBtn" onclick="goOverdue()" aria-label="Konten terlambat" title="Konten terlambat"></button>
+        <button class="ib desk" id="modeBtn" onclick="toggleMode()" aria-label="Ganti mode terang/gelap"></button>
+        <button class="ib" id="refBtn" onclick="reload()" aria-label="Muat ulang data" title="Muat ulang"></button>
+        <button class="ib desk" id="expBtnD" onclick="openExport()" aria-label="Export ke Sheet" title="Export ke Sheet"></button>
+        <button class="ib" id="topSetBtn" onclick="go('settings')" aria-label="Pengaturan" title="Pengaturan"></button>
+        <button class="ib mob" id="expBtnM" onclick="openExport()" aria-label="Export ke Sheet"></button>
+        <button class="profile-nav" id="profileBtn" onclick="openAccMenu(this)" aria-label="Pilih akun sosial"></button>
+      </div>
     </header>
     <section class="social-dashboard-header" id="socialDashboardHeader" aria-label="Dashboard dan filter" hidden></section>
     <div id="demoBox"></div>

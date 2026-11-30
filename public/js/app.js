@@ -79,11 +79,30 @@ function setNavCollapsed(collapsed) {
   }
 }
 function toggleNav() {
+  if (window.matchMedia("(max-width: 760px)").matches) {
+    const app = document.getElementById("app");
+    const isOpen = app.classList.toggle("mobile-nav-open");
+    document
+      .getElementById("navToggleHeader")
+      ?.setAttribute("aria-expanded", String(isOpen));
+    return;
+  }
   const collapsed = !document
     .getElementById("app")
     .classList.contains("nav-collapsed");
   setNavCollapsed(collapsed);
 }
+document.getElementById("app")?.addEventListener("click", (event) => {
+  if (
+    event.target === event.currentTarget &&
+    event.currentTarget.classList.contains("mobile-nav-open")
+  ) {
+    event.currentTarget.classList.remove("mobile-nav-open");
+    document
+      .getElementById("navToggleHeader")
+      ?.setAttribute("aria-expanded", "false");
+  }
+});
 setNavCollapsed(true);
 
 /* ======================= Konstanta & util ======================= */
@@ -1064,7 +1083,8 @@ function applyPrefs() {
   const r = document.documentElement,
     t = THEMES[S.prefs.theme] ? S.prefs.theme : "account";
   r.dataset.theme = t;
-  r.dataset.side = S.prefs.side === "left" ? "left" : "right";
+  S.prefs.side = "left";
+  r.dataset.side = "left";
   if (t === "account")
     r.style.setProperty("--ac", curAcc() ? curAcc().Color : "#4f46e5");
   else r.style.removeProperty("--ac");
@@ -1201,6 +1221,8 @@ function chrome() {
   ).join("");
 }
 function go(v) {
+  $("#app").classList.remove("mobile-nav-open");
+  $("#navToggleHeader")?.setAttribute("aria-expanded", "false");
   S.view = v;
   store.set("cp2_view", v);
   S.picked.clear();

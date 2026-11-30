@@ -297,12 +297,24 @@ function validateRequest(request = {}) {
   ].includes(request.sortBy)
     ? request.sortBy
     : "views";
+  const sortOrder = ["asc", "desc"].includes(request.sortOrder)
+    ? request.sortOrder
+    : "desc";
   const page = Math.max(1, Math.floor(Number(request.page) || 1));
   const pageSize = Math.min(
     100,
     Math.max(1, Math.floor(Number(request.pageSize) || 20)),
   );
-  return { startDate, endDate, platforms, granularity, sortBy, page, pageSize };
+  return {
+    startDate,
+    endDate,
+    platforms,
+    granularity,
+    sortBy,
+    sortOrder,
+    page,
+    pageSize,
+  };
 }
 
 function periodKey(date, granularity) {
@@ -469,9 +481,10 @@ export function buildDashboardResponse(
   const rankingMetric =
     filters.sortBy === "publishedDate" ? "publishedDate" : filters.sortBy;
   const ranked = [...rows].sort((a, b) => {
+    const direction = filters.sortOrder === "asc" ? 1 : -1;
     if (rankingMetric === "publishedDate")
       return (
-        b.publishedDate.localeCompare(a.publishedDate) ||
+        direction * a.publishedDate.localeCompare(b.publishedDate) ||
         a.contentId.localeCompare(b.contentId)
       );
     const left =
@@ -486,8 +499,13 @@ export function buildDashboardResponse(
         : rankingMetric === "comments"
           ? b.comments
           : b.views;
+    if (left === null || right === null) {
+      if (left === null && right === null)
+        return a.contentId.localeCompare(b.contentId);
+      return left === null ? 1 : -1;
+    }
     return (
-      (right ?? -Infinity) - (left ?? -Infinity) ||
+      direction * (left - right) ||
       a.contentId.localeCompare(b.contentId)
     );
   });

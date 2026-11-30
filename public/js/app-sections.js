@@ -212,8 +212,6 @@ function vSettings() {
     mode = S.prefs.mode;
   return `<div class="set"><h3>Mode tampilan</h3><p>Terang, gelap, atau ikuti pengaturan perangkat.</p>
     <div class="seg"><button class="${mode === "light" ? "on" : ""}" onclick="setPref('mode','light')">${ic("sun", 16)}Terang</button><button class="${mode === "dark" ? "on" : ""}" onclick="setPref('mode','dark')">${ic("moon", 16)}Gelap</button><button class="${mode === "system" ? "on" : ""}" onclick="setPref('mode','system')">Ikuti sistem</button></div></div>
-  <div class="set"><h3>Posisi menu</h3><p>Sisi layar untuk menu navigasi di tampilan lebar.</p>
-    <div class="seg"><button class="${S.prefs.side !== "left" ? "on" : ""}" onclick="setPref('side','right')">Kanan</button><button class="${S.prefs.side === "left" ? "on" : ""}" onclick="setPref('side','left')">Kiri</button></div></div>
   <div class="set"><h3>Kode akses</h3><p>Kode ini diminta saat membuka aplikasi di perangkat baru atau setelah dikunci.${accessHash() === codeHash(DEF_CODE) ? " Saat ini masih memakai kode bawaan <b>admin123</b>, sebaiknya diganti." : ""}</p>
     <div class="fg" id="sec"><div class="f"><label>Kode saat ini</label><input class="in" type="password" id="cOld" autocomplete="current-password"></div><div></div>
       <div class="f"><label>Kode baru (min. 4 karakter)</label><input class="in" type="password" id="cNew" autocomplete="new-password"></div>

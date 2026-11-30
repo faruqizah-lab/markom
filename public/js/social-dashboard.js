@@ -48,6 +48,7 @@
       platforms: [...PLATFORM_NAMES],
       granularity: "month",
       sortBy: "views",
+      sortOrder: "desc",
       page: 1,
       pageSize: 10,
     };
@@ -160,6 +161,7 @@
     headerRoot.innerHTML = `
       <div class="social-toolbar">
         <div class="social-controls" aria-label="Filter dashboard">
+          <button type="button" class="social-filter-toggle" data-action="filters" aria-expanded="false">Filter</button>
           <label>Dari tanggal<input type="date" data-filter="startDate" value="${escapeHTML(filters.startDate)}"></label>
           <label>Sampai tanggal<input type="date" data-filter="endDate" value="${escapeHTML(filters.endDate)}"></label>
           <label>Platform<select data-filter="platform" aria-label="Pilih platform"><option value="all" ${selectedPlatform === "all" ? "selected" : ""}>Semua platform</option>${PLATFORM_NAMES.map((name) => `<option value="${name}" ${selectedPlatform === name ? "selected" : ""}>${name}</option>`).join("")}</select></label>
@@ -173,11 +175,11 @@
         <div class="social-message" data-role="message"></div>
         <section class="social-kpis" data-role="kpis" aria-label="Indikator utama">${loadingKpis()}</section>
         <section class="social-grid">
-          <article class="social-panel social-span-8"><header><div><h3>Tren performa konten</h3><p>Views dan interaksi dari konten yang dipublikasikan pada periode ini</p></div><label>Metrik<select data-filter="trendMetric"><option value="views">Views</option><option value="interactions">Interaksi</option></select></label></header><div class="social-chart" data-chart="trend" role="img" aria-label="Grafik tren performa konten"></div></article>
+          <article class="social-panel social-span-8"><header><div><h3>Tren performa konten</h3><p>Views dan interaksi menurut tanggal publikasi</p></div><label>Metrik<select data-filter="trendMetric"><option value="views">Views</option><option value="interactions">Interaksi</option></select></label></header><div class="social-chart" data-chart="trend" role="img" aria-label="Grafik tren performa konten"></div></article>
           <article class="social-panel social-span-4"><header><div><h3>Jenis konten</h3><p>Jumlah publikasi per jenis</p></div></header><div class="social-chart social-types-chart" data-chart="types" role="img" aria-label="Grafik distribusi jenis konten"></div><div class="social-type-legend" data-role="type-legend"></div></article>
           <article class="social-panel social-span-6"><header><div><h3>Interaksi</h3><p>Komponen yang tersedia pada konten terpilih</p></div></header><div class="social-chart" data-chart="engagement" role="img" aria-label="Grafik breakdown interaksi"></div></article>
           <article class="social-panel social-span-6"><header><div><h3>Perbandingan platform</h3><p>Nilai metrik yang tersedia per platform</p></div><label>Metrik<select data-filter="platformMetric"><option value="views">Views</option><option value="interactions">Interaksi</option><option value="contentCount">Jumlah konten</option><option value="commonEngagementRate">Rasio interaksi</option></select></label></header><div class="social-chart" data-chart="platforms" role="img" aria-label="Grafik perbandingan platform"></div></article>
-          <article class="social-panel social-span-12"><header><div><h3>Konten teratas</h3><p>Peringkat berdasarkan metrik terpilih; views bukan reach unik</p></div><label><select data-filter="sortBy" aria-label="Pilih metrik pengurutan"><option value="views">Views</option><option value="interactions">Interaksi</option><option value="comments">Komentar</option><option value="publishedDate">Tanggal publikasi</option></select></label></header><div class="social-table-wrap" data-role="table">${loadingTable()}</div><div class="social-pagination" data-role="pagination"></div></article>
+          <article class="social-panel social-span-12 social-ranking-panel"><header><div><h3>Peringkat konten</h3><p>Peringkat berdasarkan metrik terpilih; views bukan reach unik</p></div><div class="social-controls"><label>Metrik<select data-filter="sortBy" aria-label="Pilih metrik pengurutan"><option value="views">Views</option><option value="interactions">Interaksi</option><option value="comments">Komentar</option><option value="publishedDate">Tanggal publikasi</option></select></label><label>Urutan<select data-filter="sortOrder" aria-label="Pilih urutan pengurutan"><option value="desc">Tertinggi</option><option value="asc">Terendah</option></select></label></div></header><div class="social-table-wrap" data-role="table">${loadingTable()}</div><div class="social-pagination" data-role="pagination"></div></article>
           <article class="social-panel social-span-12"><header><div><h3>Audience</h3><p>Snapshot aktual terakhir pada atau sebelum tanggal akhir filter; total gabungan bukan jumlah orang unik</p></div></header><div class="social-audience" data-role="audience">${loadingAudience()}</div></article>
         </section>
         <footer class="social-footnote">Views merupakan metrik kumulatif per publikasi. Reactions Facebook dan definisi views lintas platform tidak sepenuhnya sebanding. Rasio interaksi dihitung dari likes/reactions + komentar dibanding views, dan merupakan proksi, bukan standar lintas platform.</footer>
@@ -187,6 +189,7 @@
     root.querySelector('[data-filter="platformMetric"]').value =
       current.platformMetric;
     root.querySelector('[data-filter="sortBy"]').value = filters.sortBy;
+    root.querySelector('[data-filter="sortOrder"]').value = filters.sortOrder;
   }
 
   function makeChart(element, option) {
@@ -484,7 +487,8 @@
       dateStyle: "medium",
       timeStyle: "short",
     }).format(new Date(data.fetchedAt));
-    current.headerRoot.querySelector('[data-role="status"]').textContent =
+    const status = current.headerRoot.querySelector('[data-role="status"]');
+    if (status) status.textContent =
       newestSourceDate
         ? `Dibaca ${fetchedLabel} · Data master terakhir: ${newestSourceDate} (waktu sumber)`
         : `Dibaca ${fetchedLabel} · Waktu pembaruan sumber belum tersedia`;
@@ -685,7 +689,7 @@
         window.dispatchEvent(new CustomEvent("cp:session-expired"));
         return;
       }
-      status.textContent = "Data gagal dimuat";
+      if (status) status.textContent = "Data gagal dimuat";
       instance.root.querySelector('[data-role="kpis"]').innerHTML = [
         card("Konten upload", "—", "Data gagal dimuat"),
         card("Views", "—", "Data gagal dimuat"),
@@ -744,6 +748,10 @@
     } else if (button.dataset.action === "refresh") {
       current.filters.page = 1;
       load();
+    } else if (button.dataset.action === "filters") {
+      const toolbar = current.headerRoot.querySelector(".social-toolbar");
+      const expanded = toolbar.classList.toggle("show-filters");
+      button.setAttribute("aria-expanded", String(expanded));
     }
   }
 
